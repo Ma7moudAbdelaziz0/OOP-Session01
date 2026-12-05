@@ -24,14 +24,17 @@ namespace OOP_Session01
 
             #region Part2#1
 
-            DeliveryAddress deliveryAddress = new DeliveryAddress("New York", "5th Avenue", 123);
-            deliveryAddress.GetFullAddress();//city: New York, street: 5th Avenue, building number: 123
+            //DeliveryAddress deliveryAddress = new DeliveryAddress("New York", "5th Avenue", 123);
+            //deliveryAddress.GetFullAddress();//city: New York, street: 5th Avenue, building number: 123
 
-            DeliveryAddress deliveryAddress1 = deliveryAddress;
-            deliveryAddress1.City = "Los Angeles";
-            deliveryAddress1.BuildingNumber = 456;
-            deliveryAddress1.Street="Sunset Boulevard";
-            deliveryAddress1.GetFullAddress();//city: Los Angeles, street: Sunset Boulevard, building number: 456
+            //DeliveryAddress deliveryAddress1 = deliveryAddress;
+            //deliveryAddress1.City = "Los Angeles";
+            //deliveryAddress1.BuildingNumber = 456;
+            //deliveryAddress1.Street="Sunset Boulevard";
+            //deliveryAddress1.GetFullAddress();//city: Los Angeles, street: Sunset Boulevard, building number: 456
+            #endregion
+            #region Part2#2
+            Shipment shipment = new Shipment(11, "Laptop", 2, 15.0m, "New York");
             #endregion
 
         }

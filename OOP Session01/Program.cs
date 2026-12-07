@@ -34,7 +34,7 @@ namespace OOP_Session01
             //deliveryAddress1.GetFullAddress();//city: Los Angeles, street: Sunset Boulevard, building number: 456
             #endregion
             #region Part2#2
-            Shipment shipment = new Shipment(11, "Laptop", 2, 15.0m, "New York");
+            Shipment shipment = new Shipment("TRACK123");
             #endregion
 
         }

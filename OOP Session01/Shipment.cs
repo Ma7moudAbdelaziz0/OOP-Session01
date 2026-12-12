@@ -6,24 +6,24 @@ using System.Threading.Tasks;
 
 namespace OOP_Session01
 {
-    internal class Shipment
+    internal struct Shipment
     {
-
-        #region Attributes
         private string trackingCode;
         private string description;
-        private double weight;
-        private double deliveryFee;
-        #endregion
+        private decimal weight;
+        private decimal deliveryFee;
+        public DeliveryAddress Destination { get; set; }
 
-        #region Properties
         public string TrackingCode
         {
             get { return trackingCode; }
             private set
             {
                 if (!string.IsNullOrWhiteSpace(value))
+                {
                     trackingCode = value;
+                }
+                else throw new ArgumentException("Tracking code cannot be null or empty.");
             }
         }
         public string Description
@@ -32,74 +32,74 @@ namespace OOP_Session01
             set
             {
                 if (!string.IsNullOrWhiteSpace(value))
+                {
                     description = value;
+                }
+                else throw new ArgumentException("Description cannot be null or empty.");
             }
         }
-        public double Weight
+        public decimal Weight
         {
             get { return weight; }
             set
             {
                 if (value > 0)
+                {
                     weight = value;
+                }
+                else throw new ArgumentException("Weight must be a positive value.");
             }
         }
-        public double DeliveryFee
+        public decimal DeliveryFee
         {
             get { return deliveryFee; }
             private set
             {
                 if (value > 0)
+                {
                     deliveryFee = value;
+                }
+                else throw new ArgumentException("Delivery fee cannot be negative.");
             }
         }
-
-        public DeliveryAddress Destination { get; set; }
-        public double EstimatedCost { get { return DeliveryFee + (weight * 5); } }
-
-        #endregion
-
-        #region Constructors
-
-        public Shipment(string trackingCode)
+        public decimal EstimatedCost
         {
-            if (string.IsNullOrWhiteSpace(trackingCode))
-                throw new ArgumentException("Tracking code cannot be null or whitespace");
-
-            TrackingCode = trackingCode;
+            get { return (weight * 5m) + deliveryFee; }
+        }
+        public Shipment(string tracingCode)
+        {
+            if (string.IsNullOrWhiteSpace(tracingCode))
+            {
+                throw new ArgumentException("Tracking code cannot be null or empty.");
+            }
+            TrackingCode = tracingCode;
             Description = "Unknown";
-            weight = 1;
+            Weight = 1;
             DeliveryFee = 50;
             Destination = new DeliveryAddress();
         }
+        public Shipment(string trackingCode, string description, decimal weight,
 
-        public Shipment(string trackingCode, string description, double weight, double deliveryFee, DeliveryAddress? destination) : this(trackingCode)
+            decimal deliveryFee, DeliveryAddress? destination) : this(trackingCode)
         {
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination ?? new DeliveryAddress();
         }
-        #endregion
-
-        #region Methods
-
-        public bool UpdateDeliveryFee(decimal newFee)
+        public void UpdateDeliveryFee(decimal newFee)
         {
             if (newFee > 0)
             {
-                DeliveryFee = (double)newFee;
-                return true;
+                DeliveryFee = newFee;
             }
-            return false;
         }
-
-        public string PrintShipmentDetails()
+        public void printShipment()
         {
-            return $"Tracking Code: {TrackingCode}\nDescription: {Description}\nWeight: {Weight}\nDelivery Fee: {DeliveryFee}\nEstimated Cost: {EstimatedCost}\nDestination: {Destination.GetFullAddress()}";
+            {
+                Console.WriteLine($"Tracking Code: {TrackingCode}\nDescription: {Description}\nWeight: {Weight}\nDelivery Fee: {DeliveryFee}\nEstimated Cost: {EstimatedCost}\nDestination: {Destination.GetFullAddress}");
+            }
+
         }
-
-        #endregion
     }
-
 }
